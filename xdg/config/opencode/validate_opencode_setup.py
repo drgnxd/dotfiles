@@ -740,16 +740,25 @@ def validate_global_rules(errors: list[str]) -> None:
     rules = rules_path.read_text(encoding="utf-8")
     if not rules.strip():
         errors.append("global_rules.md exists but is empty")
-    elif "Follow an available Skill description as a mandatory trigger" not in rules:
-        errors.append("global_rules.md must require applicable Skill loading")
+    else:
+        if "load applicable Skills" not in rules:
+            errors.append("global_rules.md must require applicable Skill loading")
+        if "inventory of affected data, what is kept or deleted" not in rules:
+            errors.append("global_rules.md must require disclosing destructive impact")
 
 
 def validate_delegation_rules(errors: list[str]) -> None:
     rules_path = BASE_DIR / "global_rules.md"
     if not rules_path.exists():
         errors.append(f"Missing required file: {rules_path}")
-    elif "`reviewer` subagent only" not in rules_path.read_text(encoding="utf-8"):
-        errors.append("global_rules.md must require reviewer only")
+    else:
+        rules = rules_path.read_text(encoding="utf-8")
+        if (
+            "read-only `reviewer`" not in rules
+            or "`Review` in Claude Code" not in rules
+            or "Before seeking approval for consequential designs" not in rules
+        ):
+            errors.append("global_rules.md must define review routes and timing for high-impact changes")
 
 
 def main() -> int:
