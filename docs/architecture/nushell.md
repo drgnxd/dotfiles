@@ -182,6 +182,23 @@ Security-sensitive values should live here. In particular, `OLLAMA_ORIGINS` is i
 
 `autoload/08-local.nu` automatically sources this file after all managed startup files.
 
+## Script Language Policy
+
+Use Nushell by default for small dotfiles-owned scripts that run after Nushell is available, especially interactive and local automation.
+This avoids adding a separate runtime or compilation step solely for small tasks and keeps scripts aligned with the managed shell.
+
+Use Bash when a script must run during bootstrap before Nushell is available or when its caller explicitly requires Bash or POSIX shell semantics.
+Do not choose Bash merely from habit.
+
+Use TypeScript with Bun when its language features, ecosystem, or tooling provide a concrete benefit that justifies the added runtime and tooling cost.
+Skill-scoped helpers follow the repository's existing TypeScript and Bun rule.
+
+Use Rust for independently packaged or reusable tools when performance, distribution, or maintenance benefits outweigh the total build and deployment cost.
+Do not add a compiled tool solely to replace a small Nushell script.
+
+Keep Nix and Home Manager activation lightweight by avoiding expensive work and runtime installation during activation.
+Judge changes by their total evaluation, build, deployment, and activation cost, not only their runtime.
+
 ## References
 
 - [Nushell Book](https://www.nushell.sh/book/)
