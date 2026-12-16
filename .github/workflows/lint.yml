@@ -26,10 +26,6 @@ jobs:
             shellcheck scripts/linux/hypr-*
           fi
 
-      - name: Check Floorp shared-layer parity drift
-        continue-on-error: true
-        run: scripts/check-floorp-parity.sh
-
   python:
     runs-on: ubuntu-latest
     steps:

@@ -63,14 +63,16 @@ jobs:
           if [ "$mode" = "check" ]; then
             for f in xdg/config/nushell/autoload/*.nu \
                      xdg/config/nushell/env.nu \
-                     xdg/config/nushell/config.nu; do
+                     xdg/config/nushell/config.nu \
+                     scripts/*.nu scripts/darwin/*.nu xdg/config/alacritty/*.nu; do
               echo "Checking: $f"
               nu --check "$f" || exit 1
             done
           else
             for f in xdg/config/nushell/autoload/*.nu \
                      xdg/config/nushell/env.nu \
-                     xdg/config/nushell/config.nu; do
+                     xdg/config/nushell/config.nu \
+                     scripts/*.nu scripts/darwin/*.nu xdg/config/alacritty/*.nu; do
               echo "Checking: $f"
               output=$(nu --ide-check 1000 "$f" 2>&1)
               if [ -n "$output" ]; then
@@ -87,6 +89,9 @@ jobs:
           # Nushell expressions must remain literal.
           # shellcheck disable=SC2016
           nu --no-history --execute 'print (xdg-dirs | to json); exit'
+      - name: Check Floorp shared-layer parity drift
+        continue-on-error: true
+        run: nu --no-config-file scripts/check-floorp-parity.nu
 
   test-nushell-unit:
     runs-on: macos-latest
@@ -96,11 +101,15 @@ jobs:
         run: brew install nushell
       - name: Run Nushell unit tests
         run: |
-          tests=(xdg/config/nushell/tests/test_*.nu)
+          tests=(xdg/config/nushell/tests/test_*.nu scripts/darwin/test_*.nu scripts/test_*.nu xdg/config/alacritty/test_*.nu)
           [ -e "${tests[0]}" ] || { echo "No Nushell unit tests found" >&2; exit 1; }
           for f in "${tests[@]}"; do
             echo "Running: $f"
-            nu "$f" || exit 1
+            if [[ "$f" == xdg/config/nushell/tests/* ]]; then
+              nu "$f" || exit 1
+            else
+              nu --no-config-file "$f" || exit 1
+            fi
           done
 
   validate-opencode:

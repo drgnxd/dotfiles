@@ -4,7 +4,7 @@ This directory documents the remaining macOS helper scripts. Most system configu
 
 ## Current Script
 
-- `scripts/darwin/setup_cloud_symlinks.sh`
+- `scripts/darwin/setup_cloud_symlinks.nu`
   - Interactive helper to create symlinks from `~/Library/CloudStorage` into `$HOME`
   - Guarded by `FORCE=1`
 
@@ -28,8 +28,9 @@ This directory documents the remaining macOS helper scripts. Most system configu
   - `opencode.nix` (OpenCode config and rules sync)
 
 ## Usage
-```bash
-FORCE=1 scripts/darwin/setup_cloud_symlinks.sh
+```nushell
+$env.FORCE = "1"
+nu scripts/darwin/setup_cloud_symlinks.nu
 ```
 
 ## Related Documentation

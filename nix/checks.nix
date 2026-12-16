@@ -51,7 +51,7 @@ forAllSystems (
         block-local-nix = {
           enable = true;
           name = "block local Nix files";
-          entry = "${p.bash}/bin/bash ${../scripts/block_flake_local_nix.sh}";
+          entry = "${p.nushell}/bin/nu --no-config-file ${../scripts/block_flake_local_nix.nu}";
           pass_filenames = false;
         };
         public-boundary = {

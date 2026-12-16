@@ -124,11 +124,20 @@ test-private-terms:
 
 # Report whether the externally built SwiftBar plugin binaries are installed and linked
 check-swiftbar-plugins:
-  bash scripts/darwin/check_swiftbar_plugins.sh
+  nu --no-config-file scripts/darwin/check_swiftbar_plugins.nu
 
 # Test the SwiftBar plugin check against missing, non-executable and dangling cases
 test-check-swiftbar-plugins:
-  bash scripts/darwin/test_check_swiftbar_plugins.sh
+  nu --no-config-file scripts/darwin/test_check_swiftbar_plugins.nu
+
+# Test the small Nushell utilities migrated from shell scripts
+test-dotfiles-nushell-scripts:
+  nu --no-config-file scripts/test_block_flake_local_nix.nu
+  nu --no-config-file scripts/darwin/test_setup_cloud_symlinks.nu
+  nu --no-config-file scripts/darwin/test_check_swiftbar_plugins.nu
+  nu --no-config-file scripts/test_floorp_parity.nu
+  nu --no-config-file scripts/test_required_checks_sync.nu
+  nu --no-config-file xdg/config/alacritty/test_toggle_blur.nu
 
 # Test OpenCode tool and plugin activation (backups, exec bit, unmanaged files, symlinks)
 test-opencode-managed-sync:
@@ -156,4 +165,4 @@ check-public-boundary:
 
 # Verify GitHub ruleset required status checks match existing workflow job ids
 check-required-checks-sync:
-  scripts/check-required-checks-sync.sh
+  nu --no-config-file scripts/check_required_checks_sync.nu

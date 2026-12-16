@@ -3,7 +3,7 @@ Most system changes are applied declaratively through Nix. The only interactive 
 
 | Flag | Script | Purpose |
 |------|--------|---------|
-| `FORCE=1` | `scripts/darwin/setup_cloud_symlinks.sh` | Cloud storage symlink creation |
+| `FORCE=1` | `scripts/darwin/setup_cloud_symlinks.nu` | Cloud storage symlink creation |
 
 ## Secrets Management
 Secrets are stored in `secrets/*.age`, managed with `agenix`, and defined at the home-manager layer in `home/modules/secrets.nix` for both macOS and Linux. Do not commit plaintext secrets. Encrypted files are decrypted at activation time to user config paths.

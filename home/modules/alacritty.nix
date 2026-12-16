@@ -13,10 +13,7 @@ in
     "alacritty/blur.toml".source = ../../xdg/config/alacritty/blur.toml;
   }
   // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-    "alacritty/toggle_blur.sh" = {
-      source = ../../xdg/config/alacritty/toggle_blur.sh;
-      executable = true;
-    };
+    "alacritty/toggle_blur.nu".source = ../../xdg/config/alacritty/toggle_blur.nu;
   };
 
   programs.alacritty = {
@@ -115,10 +112,10 @@ in
           key = "B";
           mods = "Command";
           command = {
-            program = "/bin/sh";
+            program = "${config.home.profileDirectory}/bin/nu";
             args = [
-              "-c"
-              "\${XDG_CONFIG_HOME:-$HOME/.config}/alacritty/toggle_blur.sh"
+              "--no-config-file"
+              "${config.xdg.configHome}/alacritty/toggle_blur.nu"
             ];
           };
         }

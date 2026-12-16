@@ -4,7 +4,7 @@
 
 ## 現在のスクリプト
 
-- `scripts/darwin/setup_cloud_symlinks.sh`
+- `scripts/darwin/setup_cloud_symlinks.nu`
   - `~/Library/CloudStorage` から `$HOME` へのシンボリックリンク作成を支援
   - `FORCE=1` が必要
 
@@ -28,8 +28,9 @@
   - `opencode.nix`（OpenCode 設定とルール同期）
 
 ## 使用例
-```bash
-FORCE=1 scripts/darwin/setup_cloud_symlinks.sh
+```nushell
+$env.FORCE = "1"
+nu scripts/darwin/setup_cloud_symlinks.nu
 ```
 
 ## 関連ドキュメント

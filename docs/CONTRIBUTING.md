@@ -121,8 +121,9 @@ home-manager switch --flake path:.#<user>@<linuxHostname>
 
 ### Scripts
 **Cloud symlink setup** (interactive, guarded):
-```bash
-FORCE=1 scripts/darwin/setup_cloud_symlinks.sh
+```nushell
+$env.FORCE = "1"
+nu scripts/darwin/setup_cloud_symlinks.nu
 ```
 
 ---
@@ -140,9 +141,10 @@ Local, machine-specific overrides live outside the repo (examples):
 
 ## Code Style
 
-### Shell Scripts
-- Use `#!/bin/bash` with `set -euo pipefail`
-- Avoid destructive operations without explicit guard flags
+### Script Languages
+- Prefer Nushell for small dotfiles-owned scripts when it is available.
+- Use Bash for bootstrap and caller-required shell semantics.
+- Keep destructive operations behind explicit guard flags.
 
 ### Python
 - Use `uv` for dependency management

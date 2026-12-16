@@ -169,7 +169,7 @@ in
   }
   // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
     ".local/bin/cloud-symlinks" = {
-      source = ../scripts/darwin/setup_cloud_symlinks.sh;
+      source = ../scripts/darwin/setup_cloud_symlinks.nu;
       executable = true;
     };
   };
