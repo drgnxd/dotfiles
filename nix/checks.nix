@@ -57,7 +57,7 @@ forAllSystems (
         public-boundary = {
           enable = true;
           name = "check public repository boundary";
-          entry = "${p.bash}/bin/bash ${../scripts/check-public-boundary.sh}";
+          entry = "${p.nushell}/bin/nu --no-config-file ${../scripts/check_public_boundary.nu}";
           pass_filenames = false;
         };
         private-terms-files = {

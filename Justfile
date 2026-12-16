@@ -133,6 +133,7 @@ test-check-swiftbar-plugins:
 # Test the small Nushell utilities migrated from shell scripts
 test-dotfiles-nushell-scripts:
   nu --no-config-file scripts/test_block_flake_local_nix.nu
+  nu --no-config-file scripts/test_public_boundary.nu
   nu --no-config-file scripts/darwin/test_setup_cloud_symlinks.nu
   nu --no-config-file scripts/darwin/test_check_swiftbar_plugins.nu
   nu --no-config-file scripts/test_floorp_parity.nu
@@ -161,7 +162,7 @@ test-wt-session:
 
 # Check that machine-local paths and manifests are not tracked
 check-public-boundary:
-  scripts/check-public-boundary.sh
+  nu --no-config-file scripts/check_public_boundary.nu
 
 # Verify GitHub ruleset required status checks match existing workflow job ids
 check-required-checks-sync:
