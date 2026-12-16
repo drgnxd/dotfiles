@@ -1,3 +1,4 @@
+# This sentinel scan assumes the guarded settings.nix region stays at top level without multiline strings or block comments.
 const pattern = 'stdenv\.is|isDarwin|isLinux'
 const start_marker = '# >>> shared-platform-independent (do not add isDarwin/isLinux branching below)'
 const end_marker = '# <<< shared-platform-independent'
@@ -10,7 +11,8 @@ export def inspect-settings-region [file: path] {
   mut malformed = false
 
   for line in (open --raw $file | lines) {
-    if $line == $start_marker {
+    let normalized = ($line | str trim)
+    if $normalized == $start_marker {
       $start_count += 1
       if $start_count > 1 or $end_count > 0 {
         $malformed = true
@@ -18,7 +20,7 @@ export def inspect-settings-region [file: path] {
       $in_region = true
       continue
     }
-    if $line == $end_marker {
+    if $normalized == $end_marker {
       $end_count += 1
       if not $in_region or $end_count > 1 {
         $malformed = true
