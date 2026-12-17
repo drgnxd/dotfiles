@@ -5,11 +5,12 @@
   user,
   hostname,
   linuxHostname,
+  floorp,
   ...
 }:
 
 let
-  packages = import ./packages.nix { inherit pkgs lib; };
+  packages = import ./packages.nix { inherit pkgs lib floorp; };
 
   # Personal autoMode.environment entries (org, source control, sensitive
   # locations) kept out of this public repo. Same local-override pattern as

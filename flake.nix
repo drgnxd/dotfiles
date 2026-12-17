@@ -10,6 +10,9 @@
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    floorp.url = "github:Floorp-Projects/Floorp-Nix";
+    floorp.inputs.nixpkgs.follows = "nixpkgs";
+
     nixgl.url = "github:nix-community/nixGL";
     nixgl.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -36,6 +39,7 @@
       nixpkgs,
       nix-darwin,
       home-manager,
+      floorp,
       treefmt-nix,
       git-hooks,
       ...
@@ -80,6 +84,7 @@
           hostname
           linuxHostname
           preferences
+          floorp
           ;
         pkgs = pkgsArg;
       };

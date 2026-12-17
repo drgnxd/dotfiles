@@ -1,4 +1,8 @@
-{ pkgs, lib }:
+{
+  pkgs,
+  lib,
+  floorp,
+}:
 
 let
   cli_tools = [
@@ -40,7 +44,7 @@ let
 
   # Darwin GUI apps are homebrew casks (hosts/darwin/default.nix): a .app in
   # /nix/store makes user-run `nix store gc` fail with EPERM from App
-  # Management. Linux uses floorp-bin from nixpkgs.
+  # Management. Linux uses Floorp's official flake package.
   gui_apps_darwin = [ ];
 
   gui_apps_linux = [
@@ -66,7 +70,7 @@ let
     "proton-vpn-cli"
     "plemoljp-nf"
     "ibm-plex"
-    "floorp-bin"
+    "floorp"
   ];
 
   gui_apps = if pkgs.stdenv.hostPlatform.isDarwin then gui_apps_darwin else gui_apps_linux;
@@ -185,12 +189,15 @@ let
     git-annex = pkgs.git-annex.overrideAttrs (_: {
       doCheck = false;
     });
+    floorp = floorp.packages.${pkgs.system}.default;
   };
 
   # tryEval catches both missing attrs and broken/unfree evaluation failures.
   resolves =
     name:
-    if builtins.hasAttr name pkgs then
+    if builtins.hasAttr name package_overrides then
+      true
+    else if builtins.hasAttr name pkgs then
       (builtins.tryEval (builtins.getAttr name pkgs)).success
     else
       false;
