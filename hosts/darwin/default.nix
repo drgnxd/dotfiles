@@ -268,6 +268,7 @@ in
       "proton-mail"
       "proton-pass"
       "protonvpn"
+      "lumo"
       "scilab"
       # Homebrew renamed the menu-bar app cask `tailscale` -> `tailscale-app`
       # (the `tailscale` cask is now the CLI). Match the installed artifact so
