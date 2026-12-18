@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-6-luna",
+  "model": "openai/gpt-6.1-terra",
   "small_model": "openai/gpt-6-luna",
   "default_agent": "main",
   "shell": "nu",
@@ -44,7 +44,7 @@
     "researcher": {
       "description": "Answers one narrow question from public web sources or delegated read-only Playwright browser research. No local files, commands, edits, or delegation. Main dispatches directly for browser tasks and scoped questions within broader research.",
       "mode": "subagent",
-      "model": "openai/gpt-6-luna",
+      "model": "openai/gpt-6.1-terra",
       "variant": "medium",
       "color": "#9ccc65",
       "tools": {
@@ -91,7 +91,7 @@
     "browser-operator": {
       "description": "Removes one exact, user-authorized list entry after the parent confirms it is represented in the destination; never purchases or edits account settings.",
       "mode": "subagent",
-      "model": "openai/gpt-6-luna",
+      "model": "openai/gpt-6.1-terra",
       "variant": "medium",
       "tools": {
         "playwright_browser_session_create": true,
@@ -134,7 +134,7 @@
     "main": {
       "description": "General-purpose primary agent: handles simple tasks directly and coordinates research, planning, production and independent review only as needed.",
       "mode": "primary",
-      "model": "openai/gpt-6-luna",
+      "model": "openai/gpt-6.1-terra",
       "variant": "medium",
       "color": "#f060a6",
       "permission": {
@@ -170,7 +170,7 @@
       "description": "General-purpose artifact producer for bounded writing, data, software, configuration or document tasks in the assigned worktree.",
       "mode": "subagent",
       "model": "openai/gpt-6.1-terra",
-      "variant": "low",
+      "variant": "medium",
       "color": "#00b386",
       "permission": {
         "task": {
