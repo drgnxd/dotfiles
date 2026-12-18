@@ -134,12 +134,12 @@ def _validate_skill_subdirectory(skill_dir: Path, errors: list[str]) -> None:
 # opencode.json is the source of truth. The values below are deliberate, independent pins: a validator that
 # derived its expectations from the file under test could not notice drift in that file.
 EXPECTED_ROUTES = {
-    "main": ("openai/gpt-6-luna", "medium"),
+    "main": ("openai/gpt-6.1-terra", "medium"),
     "strategist": ("openai/gpt-6.1-terra", "medium"),
-    "producer": ("openai/gpt-6.1-terra", "low"),
-    "researcher": ("openai/gpt-6-luna", "medium"),
+    "producer": ("openai/gpt-6.1-terra", "medium"),
+    "researcher": ("openai/gpt-6.1-terra", "medium"),
     "reviewer": ("openai/gpt-6.1-terra", "medium"),
-    "browser-operator": ("openai/gpt-6-luna", "medium"),
+    "browser-operator": ("openai/gpt-6.1-terra", "medium"),
     "pdf-reader": ("openai/gpt-6.1-terra", "medium"),
     "compaction": ("openai/gpt-6-luna", "low"),
     "title": ("openai/gpt-6-luna", "low"),
@@ -473,8 +473,8 @@ def _check_main_and_prompts(config: dict, agents: dict, errors: list[str]) -> No
         errors.append("main must not use Playwright directly")
     if main.get("prompt") != "{file:./prompts/main.md}":
         errors.append("main must use the dedicated prompt")
-    if main.get("model") != "openai/gpt-6-luna" or main.get("variant") != "medium":
-        errors.append("main must use Luna Medium")
+    if main.get("model") != "openai/gpt-6.1-terra" or main.get("variant") != "medium":
+        errors.append("main must use Terra Medium")
     for prompt in MANAGED_PROMPTS:
         if not (BASE_DIR / "prompts" / f"{prompt}.md").is_file():
             errors.append(f"missing managed prompt: {prompt}")
