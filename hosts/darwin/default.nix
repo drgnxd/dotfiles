@@ -266,6 +266,7 @@ in
 
       "proton-drive"
       "proton-mail"
+      "proton-mail-bridge"
       "proton-pass"
       "protonvpn"
       "lumo"
